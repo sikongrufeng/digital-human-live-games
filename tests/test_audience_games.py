@@ -63,3 +63,25 @@ def test_window_requests_and_cooldown():
     assert g.parse("我想看日出") is None
 
 
+def test_capacity_evicts_oldest_viewer_and_clear_resets_quiz():
+    games = AudienceGames(random.Random(7))
+    for i in range(513):
+        user = f"viewer{i}"
+        games.route("猜数", user, now=0)
+        games.route("出题", user, now=2)
+    assert len(games.rounds) == 256
+    assert len(games.last) == len(games.quiz_topics) == 512
+    assert "viewer0" not in games.last
+    assert "viewer256" not in games.rounds
+    assert "viewer257" in games.rounds
+    games.clear()
+    assert not games.rounds and not games.last and not games.quiz_topics
+
+
+def test_exact_expiry_restarts_round_and_unrelated_chat_is_ignored():
+    games = AudienceGames(random.Random(1))
+    games.route("猜数1", "甲", now=0)
+    assert games.rounds["甲"][2] == 3
+    assert games.route("路过", "甲", now=89) == (None, "no_match")
+    assert games.route("猜数", "甲", now=90)[1] == "hit"
+    assert games.rounds["甲"][1:] == (180, 4)
