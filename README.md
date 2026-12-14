@@ -40,3 +40,13 @@ Both initial commands return `hit`. The first guess returns `cooldown` and consu
 Use a single event loop or serialize calls to each instance. State lives in memory. Guessing rounds are capped at 256 viewers. Cooldowns and quiz topics each hold up to 512 viewers. Older entries can be evicted during bursts. Guessing rounds expire on the next interaction at or after 90 seconds. Call `clear()` between shows.
 
 For bug reports, include the Python version, a minimal sequence of synthetic messages and timestamps, and the expected and actual statuses. Omit real viewer information and stream credentials.
+
+## Connect a chat adapter over standard input
+
+Run `python3 -m controller` from the repository root. Send one JSON object per line and read one JSON result per line. Keep the process running to preserve viewer state.
+
+```sh
+echo '{"user":"小满","text":"看极光"}' | python3 -m controller
+```
+
+Expect `status` to be `hit` and `reply.window` to be `aurora`. Each user pseudonym must be 1–64 characters and each message 1–512 characters. Blank strings and malformed events return `invalid` without ending the stream. Only render `hit` replies.
