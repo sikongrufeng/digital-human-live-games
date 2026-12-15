@@ -2,6 +2,14 @@
 
 A lightweight Python 3.10+ interaction module extracted from a local virtual livestream controller. It turns Chinese chat commands into spoken replies and overlay cards. It runs offline without model calls, platform credentials, or an avatar renderer.
 
+中文弹幕小游戏，支持猜数字、天文问答和观景窗切换。通过 JSON Lines 接收弹幕，向 OBS 文本源写入字幕。
+
+[Download / 下载](https://github.com/sikongrufeng/digital-human-live-games/releases/latest) · [Discuss / 交流](https://github.com/sikongrufeng/digital-human-live-games/discussions) · [Contribute / 参与开发](CONTRIBUTING.md)
+
+![Three sample commands and the resulting text cards / 三条模拟弹幕和对应字幕](https://raw.githubusercontent.com/sikongrufeng/digital-human-live-games/main/docs/replay.gif)
+
+*Simulated chat with actual CLI output. 模拟弹幕与程序实际输出，非 OBS 画面录制。*
+
 ## OBS quick start / 直播字幕快速接入
 
 Use Python 3.10+ in a fresh virtual environment. Install from this checkout, then run the demo in a writable directory. The command replaces `card.txt` on each hit. Choose a dedicated output file.
