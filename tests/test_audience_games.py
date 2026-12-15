@@ -1,6 +1,6 @@
 import random
 
-from controller.audience_games import AudienceGames
+from digital_human_live_games.audience_games import AudienceGames
 
 
 def test_guess_progress_expiry_and_users():

@@ -19,6 +19,9 @@ def process(lines):
                 raise ValueError
             if len(user) > 64 or len(text) > 512:
                 raise ValueError
+            # JSON escapes can contain unpaired surrogates that break UTF-8 output.
+            user.encode("utf-8")
+            text.encode("utf-8")
         except (ValueError, KeyError, TypeError, RecursionError):
             yield {"status": "invalid"}
             continue
@@ -41,8 +44,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--obs-text", type=Path, help="Replace this UTF-8 file on each hit")
     args = parser.parse_args()
-    for stream in (sys.stdin, sys.stdout):
-        stream.reconfigure(encoding="utf-8")
+    sys.stdin.reconfigure(encoding="utf-8", errors="surrogateescape")
+    sys.stdout.reconfigure(encoding="utf-8")
     for result in process(sys.stdin):
         if args.obs_text and result["status"] == "hit":
             write_card(args.obs_text, result["reply"])
