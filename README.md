@@ -10,6 +10,19 @@ A lightweight Python 3.10+ interaction module extracted from a local virtual liv
 
 *Simulated chat with actual CLI output. 模拟弹幕与程序实际输出，非 OBS 画面录制。*
 
+## Install without cloning / 免克隆安装
+
+Download the wheel from [v0.2.0](https://github.com/sikongrufeng/digital-human-live-games/releases/tag/v0.2.0) and run these commands in the download directory with Python 3.10+ in a fresh virtual environment. The example uses a POSIX shell and overwrites `card.txt`.
+
+下载上方版本中的 .whl 文件，在下载目录中运行以下命令。示例会覆盖 card.txt。若要运行下方的回放脚本，请另行下载并解压源码包。
+
+```sh
+python -m pip install ./digital_human_live_games-0.2.0-py3-none-any.whl
+echo '{"user":"A","text":"看极光"}' | live-games --obs-text card.txt
+```
+
+Expected first line / 字幕首行应为 `极光夜航`。
+
 ## OBS quick start / 直播字幕快速接入
 
 Use Python 3.10+ in a fresh virtual environment. Install from this checkout, then run the demo in a writable directory. The command replaces `card.txt` on each hit. Choose a dedicated output file.
