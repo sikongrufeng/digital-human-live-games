@@ -12,12 +12,12 @@ A lightweight Python 3.10+ interaction module extracted from a local virtual liv
 
 ## Install without cloning / 免克隆安装
 
-Download the wheel from [v0.2.0](https://github.com/sikongrufeng/digital-human-live-games/releases/tag/v0.2.0) and run these commands in the download directory with Python 3.10+ in a fresh virtual environment. The example uses a POSIX shell and overwrites `card.txt`.
+Install from [PyPI](https://pypi.org/project/digital-human-live-games/) in a fresh Python 3.10+ environment. The POSIX shell example overwrites `card.txt`.
 
-下载上方版本中的 .whl 文件，在下载目录中运行以下命令。示例会覆盖 card.txt。若要运行下方的回放脚本，请另行下载并解压源码包。
+可直接从 PyPI 安装。请使用专用字幕文件，命令会覆盖 card.txt。下方的回放脚本可从 [GitHub 源码包](https://github.com/sikongrufeng/digital-human-live-games/releases/tag/v0.2.0) 获取。
 
 ```sh
-python -m pip install ./digital_human_live_games-0.2.0-py3-none-any.whl
+python -m pip install digital-human-live-games==0.2.0
 echo '{"user":"A","text":"看极光"}' | live-games --obs-text card.txt
 ```
 
