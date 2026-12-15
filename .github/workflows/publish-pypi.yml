@@ -1,0 +1,24 @@
+name: Publish verified v0.2.0 to PyPI
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sikongrufeng/digital-human-live-games'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.2.0 --repo "$GITHUB_REPOSITORY" --dir dist --pattern '*.whl' --pattern '*.tar.gz'
+          cd dist
+          test "$(ls -A | wc -l)" -eq 2
+          sha256sum --check <<'SUMS'
+          f86da2ce310beeb2e96b2b05a4027d75c30620b741fc7ffaecf13ef6e991019f  digital_human_live_games-0.2.0-py3-none-any.whl
+          19605536c9feac89332a74cf974c044a5aee2178b83d1a69d9b20b67c2c9698e  digital_human_live_games-0.2.0.tar.gz
+          SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
