@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-human-live-games"
+version = "0.1.0"
+description = "Offline Chinese livestream chat games with JSON Lines and OBS text output"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+
+[project.urls]
+Source = "https://github.com/sikongrufeng/digital-human-live-games"
+
+[project.scripts]
+live-games = "controller.__main__:main"
+
+[tool.setuptools]
+packages = ["controller"]

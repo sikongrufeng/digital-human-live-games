@@ -2,6 +2,32 @@
 
 A lightweight Python 3.10+ interaction module extracted from a local virtual livestream controller. It turns Chinese chat commands into spoken replies and overlay cards. It runs offline without model calls, platform credentials, or an avatar renderer.
 
+## OBS quick start / 直播字幕快速接入
+
+Use Python 3.10+ in a fresh virtual environment. Install from this checkout, then run the demo in a writable directory. The command replaces `card.txt` on each hit. Choose a dedicated output file.
+
+请在独立虚拟环境中安装，避免与其他名为 controller 的模块冲突。在仓库根目录执行以下命令。请为字幕指定专用文件，每次命中会覆盖该文件。
+
+```sh
+python -m pip install .
+echo '{"user":"A","text":"看极光"}' | live-games --obs-text card.txt
+```
+
+In OBS add a Text source, enable **Read from file** and select the generated UTF-8 file. Run `live-games --obs-text card.txt` interactively and paste one event per line to update the same source.
+
+在 OBS 中添加文本源，启用“从文件读取”，选择生成的 card.txt。运行 `live-games --obs-text card.txt`，逐行输入下列模拟弹幕，观察字幕从「轨道日出」切换至「猜数字」。
+
+```jsonl
+{"user":"A","text":"看日出"}
+{"user":"B","text":"猜数"}
+```
+
+The last card remains until replaced. Clear the file after the show. Only the title and card go to OBS. Standard output can include viewer names. Use pseudonyms and moderate input upstream.
+
+字幕会保留最后一次命中内容，直播结束后请清空文件。标准输出可能含昵称，请使用化名并提前审核输入。参见 [参与开发与反馈](CONTRIBUTING.md)。
+
+## Python API
+
 ```python
 from controller.audience_games import AudienceGames
 

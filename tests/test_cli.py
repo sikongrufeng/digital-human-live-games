@@ -22,3 +22,33 @@ def test_pipeline():
     first, second = map(json.loads, output.splitlines())
     assert first["reply"]["window"] == "aurora"
     assert second == {"status": "no_match", "reply": None}
+
+
+def run_overlay(path, events):
+    data = "".join(json.dumps(event) + "\n" for event in events)
+    output = subprocess.check_output(
+        [sys.executable, "-m", "controller", "--obs-text", str(path)],
+        input=data, encoding="utf-8")
+    return [json.loads(line)["status"] for line in output.splitlines()]
+
+
+def test_overlay_excludes_viewer_and_preserves_last_hit(tmp_path):
+    path = tmp_path / "直播.txt"
+    viewer = "private"
+    assert run_overlay(path, [
+        dict(user=viewer, text="看极光"), dict(user=viewer, text="看日出"),
+        {}, dict(user="B", text="普通消息")
+    ]) == ["hit", "cooldown", "invalid", "no_match"]
+    card = path.read_text(encoding="utf-8")
+    assert card.startswith("极光夜航\n")
+    assert viewer not in card
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_overlay_replaces_existing_card(tmp_path):
+    path = tmp_path / "card.txt"
+    path.write_text("old", encoding="utf-8")
+    assert run_overlay(path, [{}]) == ["invalid"]
+    assert path.read_text() == "old"
+    assert run_overlay(path, [dict(user="A", text="猜数")]) == ["hit"]
+    assert path.read_text(encoding="utf-8") == "猜数字\n1 到 10 · 还可猜 4 次\n"
